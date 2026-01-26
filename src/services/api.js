@@ -1,4 +1,4 @@
-const API_BASE_URL = process.env.NEXT_PUBLIC_API_URL || "";
+const API_BASE_URL = process.env.NEXT_PUBLIC_API_URL || "https://logi-backend.onrender.com";
 
 // Generic fetch wrapper
 async function fetchAPI(endpoint, options = {}) {
