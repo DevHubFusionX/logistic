@@ -128,7 +128,7 @@ export default function AdminUsersPage() {
             <div className="bg-[#141417] border border-white/5 rounded-[32px] overflow-hidden">
                 {/* Filters & Toolbar */}
                 <div className="p-6 border-b border-white/5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-                    <div className="flex items-center gap-2 overflow-x-auto pb-2 sm:pb-0 no-scrollbar">
+                    <div className="flex items-center gap-2 overflow-x-auto pb-2 sm:pb-0 no-scrollbar w-full sm:w-auto">
                         {['All', 'Admin', 'Driver', 'User'].map(role => (
                             <button
                                 key={role}
@@ -146,7 +146,7 @@ export default function AdminUsersPage() {
                         ))}
                     </div>
 
-                    <div className="relative group">
+                    <div className="relative group w-full sm:w-auto">
                         <input
                             type="text"
                             placeholder="Find a user..."

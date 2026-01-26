@@ -132,7 +132,7 @@ export default function AdminShipmentsPage() {
             <div className="bg-[#141417] border border-white/5 rounded-[32px] overflow-hidden">
                 {/* Toolbar */}
                 <div className="p-6 border-b border-white/5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-                    <div className="flex items-center gap-2 overflow-x-auto pb-2 sm:pb-0 no-scrollbar">
+                    <div className="flex items-center gap-2 overflow-x-auto pb-2 sm:pb-0 no-scrollbar w-full sm:w-auto">
                         {['All', 'In Transit', 'Pending', 'Delivered', 'Exception'].map(status => (
                             <button
                                 key={status}
@@ -149,7 +149,7 @@ export default function AdminShipmentsPage() {
                             </button>
                         ))}
                     </div>
-                    <div className="relative group">
+                    <div className="relative group w-full sm:w-auto">
                         <input
                             type="text"
                             placeholder="Search shipments..."

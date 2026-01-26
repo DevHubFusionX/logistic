@@ -4,7 +4,7 @@ import Link from "next/link";
 import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { motion } from "framer-motion";
-import { Shield, Lock, LayoutDashboard, Radio, Plane, Ship, AlertCircle } from "lucide-react";
+import { Shield, LayoutDashboard, Radio, Plane, Ship, AlertCircle, ArrowRight } from "lucide-react";
 import { useAuth } from "@/context/AuthContext";
 
 export default function LoginPage() {
@@ -37,6 +37,7 @@ export default function LoginPage() {
                 setError(result.error || "Login failed. Please check your credentials.");
             }
         } catch (err) {
+            console.error(err);
             setError("An unexpected error occurred. Please try again.");
         } finally {
             setIsLoading(false);
@@ -69,10 +70,10 @@ export default function LoginPage() {
     };
 
     return (
-        <main className="min-h-screen flex flex-col md:flex-row bg-white font-sans antialiased selection:bg-[#0D9488] selection:text-white overflow-hidden">
+        <main className="min-h-screen flex bg-slate-50 font-sans antialiased selection:bg-[#0D9488] selection:text-white overflow-hidden">
 
-            {/* Left Side: Control Tower / Radar Visuals */}
-            <div className="w-full md:w-1/2 bg-[#020617] relative flex flex-col justify-between p-12 lg:p-20 text-white overflow-hidden">
+            {/* Left Side: Control Tower / Radar Visuals (HIDDEN ON MOBILE) */}
+            <div className="hidden md:flex w-1/2 bg-[#020617] relative flex-col justify-between p-12 lg:p-20 text-white overflow-hidden">
 
                 {/* Background: Radar Grid */}
                 <div className="absolute inset-0 pointer-events-none opacity-20">
@@ -112,7 +113,6 @@ export default function LoginPage() {
                     </motion.div>
                 </div>
 
-
                 <div className="relative z-10 flex flex-col h-full justify-between">
                     {/* Top Status Badge */}
                     <div className="flex justify-between items-start">
@@ -123,7 +123,6 @@ export default function LoginPage() {
                             System Operational
                         </div>
                     </div>
-
 
                     {/* Main Text */}
                     <div className="mt-auto mb-10">
@@ -138,7 +137,7 @@ export default function LoginPage() {
                         </motion.div>
 
                         <motion.h1
-                            className="text-5xl md:text-7xl font-bold leading-none tracking-tighter mb-8"
+                            className="text-6xl lg:text-7xl font-bold leading-none tracking-tighter mb-8"
                             initial={{ opacity: 0, y: 20 }}
                             animate={{ opacity: 1, y: 0 }}
                             transition={{ delay: 0.4 }}
@@ -160,122 +159,109 @@ export default function LoginPage() {
             </div>
 
             {/* Right Side: Login Form */}
-            <div className="flex-1 flex flex-col justify-center bg-white p-12 lg:p-24 relative overflow-y-auto">
-                <div className="max-w-[440px] w-full mx-auto">
+            {/* On mobile: w-full, p-6. On desktop: w-1/2, p-12+ */}
+            <div className="w-full md:w-1/2 flex flex-col justify-center items-center bg-white p-6 md:p-12 lg:p-24 relative overflow-y-auto">
+                <div className="w-full max-w-md space-y-8">
 
-                    {/* Brand Name */}
-                    <div className="mb-16">
-                        <Link href="/" className="inline-flex items-center gap-2 group">
-                            <div className="w-8 h-8 rounded-lg bg-[#1E3A8A] flex items-center justify-center text-white group-hover:rotate-12 transition-transform">
-                                <LayoutDashboard className="w-5 h-5" />
+                    {/* Header */}
+                    <div className="text-center md:text-left">
+                        <Link href="/" className="inline-flex items-center gap-2 group mb-8">
+                            <div className="w-10 h-10 rounded-xl bg-[#1E3A8A] flex items-center justify-center text-white group-hover:rotate-12 transition-transform shadow-lg shadow-blue-900/20">
+                                <LayoutDashboard className="w-6 h-6" />
                             </div>
-                            <span className="text-2xl font-extrabold tracking-tighter text-[#1E3A8A] uppercase">Logi<span className="text-[#F59E0B]">Peace</span></span>
+                            <span className="text-2xl font-black tracking-tighter text-[#1E3A8A] uppercase">Logi<span className="text-[#F59E0B]">Peace</span></span>
                         </Link>
+
+                        <h2 className="text-3xl font-bold text-slate-900 tracking-tight mb-2">Welcome Back</h2>
+                        <p className="text-slate-500">Enter your credentials to access the platform.</p>
                     </div>
 
-                    <div className="mb-10">
-                        <h2 className="text-4xl font-bold text-slate-900 mb-3 tracking-tight">Welcome Back, Captain.</h2>
-                        <p className="text-slate-500 font-medium">
-                            Please enter your credentials to access the terminal.
-                        </p>
-                    </div>
 
                     {/* Error Message */}
                     {(error || authError) && (
-                        <div className="mb-6 p-4 bg-red-50 border border-red-200 rounded-xl flex items-center gap-3 text-red-600">
-                            <AlertCircle className="w-5 h-5 shrink-0" />
+                        <motion.div
+                            initial={{ opacity: 0, y: -10 }}
+                            animate={{ opacity: 1, y: 0 }}
+                            className="p-4 bg-red-50 border border-red-100 rounded-xl flex items-start gap-3 text-red-600"
+                        >
+                            <AlertCircle className="w-5 h-5 shrink-0 mt-0.5" />
                             <p className="text-sm font-medium">{error || authError}</p>
-                        </div>
+                        </motion.div>
                     )}
 
-                    <form onSubmit={handleSubmit} className="space-y-8">
+                    <form onSubmit={handleSubmit} className="space-y-6">
 
-                        <div className="space-y-6">
+                        <div className="space-y-5">
                             <div className="relative group">
+                                <label className="block text-xs font-bold uppercase tracking-widest text-slate-500 mb-2 ml-1">Email Address</label>
                                 <input
                                     required
                                     type="email"
                                     value={email}
                                     onChange={(e) => setEmail(e.target.value)}
-                                    placeholder=" "
-                                    className="peer w-full px-0 py-3 bg-transparent border-b-2 border-slate-200 focus:border-[#1E3A8A] outline-none transition-all font-medium text-lg text-slate-900 placeholder-transparent"
+                                    placeholder="name@company.com"
+                                    className="w-full px-5 py-4 bg-slate-50 border border-slate-200 rounded-2xl outline-none focus:border-[#1E3A8A] focus:ring-4 focus:ring-blue-500/10 transition-all font-medium text-slate-900 placeholder:text-slate-400"
                                 />
-                                <label className="absolute left-0 top-3 text-slate-400 text-lg transition-all peer-focus:-top-4 peer-focus:text-xs peer-focus:text-[#1E3A8A] peer-focus:font-bold peer-focus:uppercase peer-focus:tracking-widest peer-[:not(:placeholder-shown)]:-top-4 peer-[:not(:placeholder-shown)]:text-xs peer-[:not(:placeholder-shown)]:text-slate-400 peer-[:not(:placeholder-shown)]:font-bold peer-[:not(:placeholder-shown)]:uppercase peer-[:not(:placeholder-shown)]:tracking-widest cursor-text">
-                                    Logistics ID / Email
-                                </label>
                             </div>
 
                             <div className="relative group">
+                                <div className="flex justify-between items-center mb-2 ml-1">
+                                    <label className="block text-xs font-bold uppercase tracking-widest text-slate-500">Password</label>
+                                    <Link href="/forgot-password" className="text-xs font-bold text-[#1E3A8A] hover:underline">
+                                        Forgot?
+                                    </Link>
+                                </div>
                                 <input
                                     required
                                     type="password"
                                     value={password}
                                     onChange={(e) => setPassword(e.target.value)}
-                                    placeholder=" "
-                                    className="peer w-full px-0 py-3 bg-transparent border-b-2 border-slate-200 focus:border-[#1E3A8A] outline-none transition-all font-medium text-lg text-slate-900 placeholder-transparent"
+                                    placeholder="••••••••"
+                                    className="w-full px-5 py-4 bg-slate-50 border border-slate-200 rounded-2xl outline-none focus:border-[#1E3A8A] focus:ring-4 focus:ring-blue-500/10 transition-all font-medium text-slate-900 placeholder:text-slate-400"
                                 />
-                                <label className="absolute left-0 top-3 text-slate-400 text-lg transition-all peer-focus:-top-4 peer-focus:text-xs peer-focus:text-[#1E3A8A] peer-focus:font-bold peer-focus:uppercase peer-focus:tracking-widest peer-[:not(:placeholder-shown)]:-top-4 peer-[:not(:placeholder-shown)]:text-xs peer-[:not(:placeholder-shown)]:text-slate-400 peer-[:not(:placeholder-shown)]:font-bold peer-[:not(:placeholder-shown)]:uppercase peer-[:not(:placeholder-shown)]:tracking-widest cursor-text">
-                                    Access Key / Password
-                                </label>
                             </div>
                         </div>
 
-                        <div className="flex items-center justify-between pt-2">
-                            <div className="flex items-center gap-2">
-                                <input type="checkbox" id="remember" className="w-4 h-4 rounded border-slate-300 text-[#1E3A8A] focus:ring-[#1E3A8A]" />
-                                <label htmlFor="remember" className="text-sm text-slate-600 font-medium cursor-pointer">Keep me signed in</label>
-                            </div>
-                            <Link href="/forgot-password" className="text-sm font-bold text-[#1E3A8A] hover:underline">
-                                Lost Key?
-                            </Link>
+                        <div className="flex items-center gap-2">
+                            <input type="checkbox" id="remember" className="w-4 h-4 rounded border-slate-300 text-[#1E3A8A] focus:ring-[#1E3A8A] cursor-pointer" />
+                            <label htmlFor="remember" className="text-sm text-slate-600 font-medium cursor-pointer select-none">Keep me signed in on this device</label>
                         </div>
 
-                        <div className="pt-4 space-y-4">
-                            <button
-                                type="submit"
-                                disabled={isLoading || authLoading}
-                                className="w-full py-4 bg-[#1E3A8A] text-white font-bold rounded-xl transition-all shadow-xl hover:bg-blue-900 hover:shadow-blue-900/30 flex items-center justify-center gap-3 active:scale-[0.98] disabled:opacity-50 text-sm uppercase tracking-widest group"
-                            >
-                                {isLoading || authLoading ? "Verifying Credentials..." : "Access Terminal"}
-                                {!(isLoading || authLoading) && <Shield className="w-5 h-5 group-hover:scale-110 transition-transform" />}
-                            </button>
+                        <button
+                            type="submit"
+                            disabled={isLoading || authLoading}
+                            className="w-full py-4 bg-[#1E3A8A] text-white font-bold rounded-2xl transition-all shadow-xl shadow-blue-900/20 hover:bg-blue-900 hover:shadow-blue-900/40 hover:-translate-y-0.5 flex items-center justify-center gap-3 active:scale-[0.98] disabled:opacity-70 disabled:hover:translate-y-0 text-sm uppercase tracking-widest"
+                        >
+                            {isLoading || authLoading ? (
+                                "Verifying..."
+                            ) : (
+                                <>
+                                    <span>Sign In</span>
+                                    <ArrowRight className="w-5 h-5" />
+                                </>
+                            )}
+                        </button>
 
-                            <button
-                                type="button"
-                                className="w-full py-4 bg-white border border-slate-200 text-slate-700 font-bold rounded-xl transition-all hover:bg-slate-50 flex items-center justify-center gap-3 text-sm"
-                            >
-                                <img src="https://www.svgrepo.com/show/475656/google-color.svg" alt="Google" className="w-5 h-5" />
-                                Sign in with Google
-                            </button>
+                        <div className="relative my-8">
+                            <div className="absolute inset-0 flex items-center"><div className="w-full border-t border-slate-100"></div></div>
+                            <div className="relative flex justify-center text-xs uppercase tracking-widest"><span className="bg-white px-4 text-slate-400 font-bold">Or continue with</span></div>
                         </div>
+
+                        <button
+                            type="button"
+                            className="w-full py-3.5 bg-white border border-slate-200 text-slate-700 font-bold rounded-2xl transition-all hover:bg-slate-50 hover:border-slate-300 flex items-center justify-center gap-3 text-sm"
+                        >
+                            <img src="https://www.svgrepo.com/show/475656/google-color.svg" alt="Google" className="w-5 h-5" />
+                            <span>Google Account</span>
+                        </button>
+
                     </form>
 
-                    {/* Demo Login Buttons */}
-                    <div className="mt-8 pt-8 border-t border-slate-100">
-                        <p className="text-xs text-slate-400 text-center mb-4 uppercase tracking-widest font-bold">Quick Demo Access</p>
-                        <div className="flex gap-3">
-                            <button
-                                type="button"
-                                onClick={() => handleDemoLogin("user")}
-                                disabled={isLoading}
-                                className="flex-1 py-3 bg-emerald-50 border border-emerald-200 text-emerald-700 font-bold rounded-xl text-xs uppercase tracking-wider hover:bg-emerald-100 transition-all disabled:opacity-50"
-                            >
-                                Login as User
-                            </button>
-                            <button
-                                type="button"
-                                onClick={() => handleDemoLogin("admin")}
-                                disabled={isLoading}
-                                className="flex-1 py-3 bg-purple-50 border border-purple-200 text-purple-700 font-bold rounded-xl text-xs uppercase tracking-wider hover:bg-purple-100 transition-all disabled:opacity-50"
-                            >
-                                Login as Admin
-                            </button>
-                        </div>
-                    </div>
 
-                    <footer className="mt-12 text-center">
-                        <p className="text-slate-500 font-medium">
-                            First time here? <Link href="/signup" className="text-[#1E3A8A] font-bold hover:underline">Initialize a new account</Link>
+
+                    <footer className="text-center">
+                        <p className="text-slate-500 text-sm font-medium">
+                            Don't have an account? <Link href="/signup" className="text-[#1E3A8A] font-bold hover:underline">Create one now</Link>
                         </p>
                     </footer>
                 </div>
@@ -283,4 +269,3 @@ export default function LoginPage() {
         </main>
     );
 }
-
