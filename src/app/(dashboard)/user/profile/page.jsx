@@ -172,8 +172,8 @@ export default function ProfilePage() {
             )}
 
             {/* Header / Brand Profile */}
-            <div className="bg-white rounded-[40px] p-10 md:p-12 text-slate-900 relative overflow-hidden shadow-sm border border-slate-100 group">
-                <div className="relative z-10 flex flex-col md:flex-row items-center gap-10">
+            <div className="bg-white rounded-[40px] p-6 md:p-12 text-slate-900 relative overflow-hidden shadow-sm border border-slate-100 group">
+                <div className="relative z-10 flex flex-col md:flex-row items-center gap-6 md:gap-10">
                     <div className="relative group shrink-0">
                         <div className="w-40 h-40 rounded-[32px] overflow-hidden border-8 border-slate-50 shadow-2xl relative transition-transform duration-700 group-hover:scale-[1.02]">
                             <img
@@ -204,7 +204,7 @@ export default function ProfilePage() {
                             </p>
                         </div>
 
-                        <div className="flex items-center justify-center md:justify-start gap-12 pt-4">
+                        <div className="flex items-center justify-center md:justify-start gap-6 md:gap-12 pt-4">
                             <div className="text-center md:text-left">
                                 <div className="text-2xl font-black text-slate-900 tracking-tighter leading-none">{userData.shipments}</div>
                                 <div className="text-[10px] font-black text-slate-300 uppercase tracking-widest mt-2">Shipments</div>
@@ -236,7 +236,7 @@ export default function ProfilePage() {
             <div className="grid grid-cols-12 gap-8 relative z-10">
 
                 {/* Personal Information */}
-                <div className="col-span-12 lg:col-span-8 bg-white rounded-[40px] p-10 border border-slate-100 shadow-sm">
+                <div className="col-span-12 lg:col-span-8 bg-white rounded-[40px] p-6 md:p-10 border border-slate-100 shadow-sm">
                     <div className="flex items-center justify-between mb-12">
                         <div className="flex items-center gap-4">
                             <div className="w-14 h-14 bg-slate-50 rounded-2xl flex items-center justify-center text-[#b3a2f2] border border-slate-100">
@@ -347,7 +347,7 @@ export default function ProfilePage() {
                 <div className="col-span-12 lg:col-span-4 space-y-8">
 
                     {/* Security Segment */}
-                    <div className="bg-white rounded-[40px] p-10 border border-slate-100 shadow-sm relative overflow-hidden group">
+                    <div className="bg-white rounded-[40px] p-6 md:p-10 border border-slate-100 shadow-sm relative overflow-hidden group">
                         <div className="flex items-center gap-4 mb-8">
                             <div className="w-12 h-12 bg-emerald-50 rounded-2xl flex items-center justify-center text-emerald-500 border border-emerald-100 shadow-sm">
                                 <Shield className="w-6 h-6" />
@@ -393,7 +393,7 @@ export default function ProfilePage() {
                 </div>
 
                 {/* Ledger Feed */}
-                <div className="col-span-12 bg-white rounded-[40px] p-10 border border-slate-100 shadow-sm">
+                <div className="col-span-12 bg-white rounded-[40px] p-6 md:p-10 border border-slate-100 shadow-sm">
                     <div className="flex items-center justify-between mb-10 px-2">
                         <div className="flex items-center gap-4">
                             <div className="w-14 h-14 bg-slate-50 rounded-2xl flex items-center justify-center text-slate-300 border border-slate-100">
