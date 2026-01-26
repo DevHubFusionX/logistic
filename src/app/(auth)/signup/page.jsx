@@ -4,7 +4,7 @@ import Link from "next/link";
 import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { motion } from "framer-motion";
-import { Shield, CheckCircle2, Truck, Globe, Package, Loader2, AlertCircle, Mail, ArrowRight } from "lucide-react";
+import { Shield, Truck, Globe, Loader2, AlertCircle, Mail, ArrowRight } from "lucide-react";
 import { useAuth } from "@/context/AuthContext";
 
 export default function SignupPage() {
@@ -49,10 +49,10 @@ export default function SignupPage() {
     };
 
     return (
-        <main className="min-h-screen flex flex-col md:flex-row bg-white font-sans antialiased selection:bg-[#0D9488] selection:text-white overflow-hidden">
+        <main className="min-h-screen flex bg-slate-50 font-sans antialiased selection:bg-[#0D9488] selection:text-white overflow-hidden">
 
-            {/* Left Side: Logistics Flow Visuals */}
-            <div className="w-full md:w-1/2 bg-[#0F172A] relative flex flex-col justify-between p-12 lg:p-20 text-white overflow-hidden">
+            {/* Left Side: Logistics Flow Visuals (HIDDEN ON MOBILE) */}
+            <div className="hidden md:flex w-1/2 bg-[#0F172A] relative flex-col justify-between p-12 lg:p-20 text-white overflow-hidden">
                 <div className="absolute inset-0 pointer-events-none opacity-20">
                     <div className="absolute inset-0 bg-[linear-gradient(rgba(255,255,255,0.03)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,0.03)_1px,transparent_1px)] bg-[size:40px_40px]"></div>
                 </div>
@@ -109,7 +109,7 @@ export default function SignupPage() {
                     </div>
                     <div>
                         <motion.h1
-                            className="text-5xl md:text-6xl font-extrabold leading-tight tracking-tight mb-6"
+                            className="text-6xl font-extrabold leading-tight tracking-tight mb-6"
                             initial={{ opacity: 0, y: 20 }}
                             animate={{ opacity: 1, y: 0 }}
                             transition={{ delay: 0.8 }}
@@ -129,8 +129,8 @@ export default function SignupPage() {
             </div>
 
             {/* Right Side: Form Section or Success Message */}
-            <div className="flex-1 flex flex-col justify-center bg-slate-50 p-12 lg:p-24 relative overflow-y-auto">
-                <div className="max-w-[480px] w-full mx-auto bg-white p-8 md:p-12 rounded-[40px] shadow-2xl shadow-slate-200/50">
+            <div className="w-full md:w-1/2 flex flex-col justify-center items-center bg-white p-6 md:p-12 lg:p-24 relative overflow-y-auto">
+                <div className="w-full max-w-lg">
 
                     {isVerificationSent ? (
                         <motion.div
@@ -159,86 +159,79 @@ export default function SignupPage() {
                         </motion.div>
                     ) : (
                         <>
-                            <div className="mb-10 text-center">
-                                <Link href="/" className="inline-flex items-center gap-2">
+                            <div className="text-center md:text-left mb-10">
+                                <Link href="/" className="inline-flex items-center gap-2 mb-8">
                                     <span className="text-2xl font-extrabold tracking-tighter text-[#1E3A8A] uppercase">Logi<span className="text-[#F59E0B]">Peace</span></span>
                                 </Link>
-                            </div>
-
-                            <div className="mb-8 text-center">
-                                <h2 className="text-3xl font-bold text-slate-900 mb-2 tracking-tight uppercase">Initialize Account</h2>
-                                <p className="text-slate-500 text-sm font-medium">Already part of the fleet? <Link href="/login" className="text-[#1E3A8A] font-bold hover:underline italic">Dock here.</Link></p>
+                                <h2 className="text-3xl font-bold text-slate-900 mb-2 tracking-tight">Create Account</h2>
+                                <p className="text-slate-500 text-sm font-medium">Join thousands of companies optimizing their supply chain.</p>
                             </div>
 
                             {(error || authError) && (
-                                <div className="mb-6 p-4 bg-red-50 border border-red-200 rounded-2xl flex items-center gap-3 text-red-600">
+                                <motion.div
+                                    initial={{ opacity: 0, y: -10 }}
+                                    animate={{ opacity: 1, y: 0 }}
+                                    className="mb-8 p-4 bg-red-50 border border-red-200 rounded-2xl flex items-center gap-3 text-red-600"
+                                >
                                     <AlertCircle className="w-5 h-5 shrink-0" />
                                     <p className="text-sm font-bold uppercase tracking-tight">{error || authError}</p>
-                                </div>
+                                </motion.div>
                             )}
 
                             <form onSubmit={handleSubmit} className="space-y-6">
                                 <div className="grid grid-cols-2 gap-4">
                                     <div className="relative group">
+                                        <label className="block text-xs font-bold uppercase tracking-widest text-slate-500 mb-2 ml-1">First Name</label>
                                         <input
                                             required
                                             type="text"
                                             value={firstName}
                                             onChange={(e) => setFirstName(e.target.value)}
-                                            placeholder=" "
-                                            className="peer w-full px-6 py-4 bg-slate-50 border-2 border-slate-100 rounded-2xl outline-none focus:border-[#b3a2f2] focus:bg-white transition-all font-bold text-slate-700 pt-7 pb-2"
+                                            placeholder="John"
+                                            className="w-full px-5 py-3.5 bg-slate-50 border border-slate-200 rounded-xl outline-none focus:border-[#1E3A8A] focus:ring-4 focus:ring-blue-500/10 transition-all font-bold text-slate-800"
                                         />
-                                        <label className="absolute left-6 top-4 text-[9px] font-black uppercase tracking-[0.2em] text-slate-400 transition-all peer-placeholder-shown:top-5 peer-placeholder-shown:text-xs peer-focus:top-2.5 peer-focus:text-[9px] peer-focus:text-[#b3a2f2]">
-                                            First Name
-                                        </label>
                                     </div>
                                     <div className="relative group">
+                                        <label className="block text-xs font-bold uppercase tracking-widest text-slate-500 mb-2 ml-1">Last Name</label>
                                         <input
                                             required
                                             type="text"
                                             value={lastName}
                                             onChange={(e) => setLastName(e.target.value)}
-                                            placeholder=" "
-                                            className="peer w-full px-6 py-4 bg-slate-50 border-2 border-slate-100 rounded-2xl outline-none focus:border-[#b3a2f2] focus:bg-white transition-all font-bold text-slate-700 pt-7 pb-2"
+                                            placeholder="Doe"
+                                            className="w-full px-5 py-3.5 bg-slate-50 border border-slate-200 rounded-xl outline-none focus:border-[#1E3A8A] focus:ring-4 focus:ring-blue-500/10 transition-all font-bold text-slate-800"
                                         />
-                                        <label className="absolute left-6 top-4 text-[9px] font-black uppercase tracking-[0.2em] text-slate-400 transition-all peer-placeholder-shown:top-5 peer-placeholder-shown:text-xs peer-focus:top-2.5 peer-focus:text-[9px] peer-focus:text-[#b3a2f2]">
-                                            Last Name
-                                        </label>
                                     </div>
                                 </div>
 
                                 <div className="relative group">
+                                    <label className="block text-xs font-bold uppercase tracking-widest text-slate-500 mb-2 ml-1">Work Email</label>
                                     <input
                                         required
                                         type="email"
                                         value={email}
                                         onChange={(e) => setEmail(e.target.value)}
-                                        placeholder=" "
-                                        className="peer w-full px-6 py-4 bg-slate-50 border-2 border-slate-100 rounded-2xl outline-none focus:border-[#b3a2f2] focus:bg-white transition-all font-bold text-slate-700 pt-7 pb-2"
+                                        placeholder="john@company.com"
+                                        className="w-full px-5 py-3.5 bg-slate-50 border border-slate-200 rounded-xl outline-none focus:border-[#1E3A8A] focus:ring-4 focus:ring-blue-500/10 transition-all font-bold text-slate-800"
                                     />
-                                    <label className="absolute left-6 top-4 text-[9px] font-black uppercase tracking-[0.2em] text-slate-400 transition-all peer-placeholder-shown:top-5 peer-placeholder-shown:text-xs peer-focus:top-2.5 peer-focus:text-[9px] peer-focus:text-[#b3a2f2]">
-                                        Work Email
-                                    </label>
                                 </div>
 
                                 <div className="relative group">
+                                    <label className="block text-xs font-bold uppercase tracking-widest text-slate-500 mb-2 ml-1">Password</label>
                                     <input
                                         required
                                         type="password"
                                         value={password}
                                         onChange={(e) => setPassword(e.target.value)}
-                                        placeholder=" "
-                                        className="peer w-full px-6 py-4 bg-slate-50 border-2 border-slate-100 rounded-2xl outline-none focus:border-[#b3a2f2] focus:bg-white transition-all font-bold text-slate-700 pt-7 pb-2"
+                                        placeholder="••••••••"
+                                        className="w-full px-5 py-3.5 bg-slate-50 border border-slate-200 rounded-xl outline-none focus:border-[#1E3A8A] focus:ring-4 focus:ring-blue-500/10 transition-all font-bold text-slate-800"
                                     />
-                                    <label className="absolute left-6 top-4 text-[9px] font-black uppercase tracking-[0.2em] text-slate-400 transition-all peer-placeholder-shown:top-5 peer-placeholder-shown:text-xs peer-focus:top-2.5 peer-focus:text-[9px] peer-focus:text-[#b3a2f2]">
-                                        Secure Password
-                                    </label>
                                 </div>
 
                                 <div className="flex items-center gap-3 py-2">
-                                    <input type="checkbox" id="terms" className="w-5 h-5 rounded-[6px] border-slate-200 text-[#1E3A8A] focus:ring-[#b3a2f2]" required />
+                                    <input type="checkbox" id="terms" className="w-5 h-5 rounded-[6px] border-slate-300 text-[#1E3A8A] focus:ring-[#b3a2f2] cursor-pointer" required />
                                     <label htmlFor="terms" className="text-[10px] text-slate-500 font-bold uppercase tracking-tight select-none cursor-pointer">
-                                        I agree to the <Link href="/terms" className="text-[#1E3A8A] hover:underline">Terms</Link> and <Link href="/privacy" className="text-[#1E3A8A] hover:underline">Privacy</Link>.
+                                        I agree to the <Link href="/terms" className="text-[#1E3A8A] hover:underline">Terms of Service</Link> and <Link href="/privacy" className="text-[#1E3A8A] hover:underline">Privacy Policy</Link>.
                                     </label>
                                 </div>
 
@@ -250,7 +243,7 @@ export default function SignupPage() {
                                     {isLoading || authLoading ? (
                                         <>
                                             <Loader2 className="w-5 h-5 animate-spin" />
-                                            <span>Initializing...</span>
+                                            <span>Creating Account...</span>
                                         </>
                                     ) : (
                                         <>
@@ -260,6 +253,9 @@ export default function SignupPage() {
                                     )}
                                 </button>
                             </form>
+                            <div className="mt-8 text-center">
+                                <p className="text-slate-500 text-sm font-medium">Already have an account? <Link href="/login" className="text-[#1E3A8A] font-bold hover:underline">Log in</Link></p>
+                            </div>
                         </>
                     )}
                 </div>

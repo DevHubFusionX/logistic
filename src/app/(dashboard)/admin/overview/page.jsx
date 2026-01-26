@@ -303,21 +303,25 @@ export default function AdminOverviewPage() {
                 </div>
 
                 {/* Recent Shipments Table */}
-                <div className="lg:col-span-8 bg-[#141417] rounded-[32px] p-8 overflow-hidden h-[400px] flex flex-col">
-                    <div className="flex justify-between items-center mb-6">
+                <div className="lg:col-span-8 bg-[#141417] rounded-[32px] p-8 overflow-hidden min-h-[400px] flex flex-col">
+                    <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-6">
                         <h3 className="text-lg font-medium text-gray-200">Recent Shipments</h3>
-                        <div className="flex items-center gap-4">
-                            <div className="relative">
-                                <input type="text" placeholder="Search here..." className="bg-transparent text-xs text-gray-500 border-none outline-none w-32 focus:w-48 transition-all" />
+                        <div className="flex flex-col sm:flex-row items-start sm:items-center gap-4 w-full md:w-auto">
+                            <div className="relative w-full sm:w-auto">
+                                <input type="text" placeholder="Search here..." className="bg-transparent text-xs text-gray-500 border-none outline-none w-full sm:w-32 focus:w-full sm:focus:w-48 transition-all" />
                                 <svg className="w-3 h-3 text-gray-600 absolute right-0 top-1/2 -translate-y-1/2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" /></svg>
                             </div>
-                            <button className="text-[10px] text-gray-400 flex items-center gap-1 hover:text-white transition-all">
-                                <span>Export</span>
-                                <svg className="w-3 h-3" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" /></svg>
-                            </button>
-                            <button className="text-[10px] text-gray-400 hover:text-white transition-all">All</button>
-                            <button className="text-[10px] text-gray-400 hover:text-white transition-all">Week</button>
-                            <button className="text-[10px] text-[#b3a2f2] hover:text-white transition-all underline decoration-[#b3a2f2] underline-offset-4">View All</button>
+                            <div className="flex items-center gap-4 w-full sm:w-auto justify-between sm:justify-start">
+                                <button className="text-[10px] text-gray-400 flex items-center gap-1 hover:text-white transition-all">
+                                    <span>Export</span>
+                                    <svg className="w-3 h-3" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" /></svg>
+                                </button>
+                                <div className="flex gap-4">
+                                    <button className="text-[10px] text-gray-400 hover:text-white transition-all">All</button>
+                                    <button className="text-[10px] text-gray-400 hover:text-white transition-all">Week</button>
+                                    <button className="text-[10px] text-[#b3a2f2] hover:text-white transition-all underline decoration-[#b3a2f2] underline-offset-4">View All</button>
+                                </div>
+                            </div>
                         </div>
                     </div>
 
